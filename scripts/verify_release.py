@@ -3,7 +3,7 @@ from collections import Counter
 from datasets import load_dataset
 from huggingface_hub import HfApi
 
-REPO = "yongminyoo91/xart-h"
+REPO = "yongminyoo91/patscout"
 REVISION = "v1.0.1"
 
 EXPECTED = {
@@ -61,6 +61,6 @@ for i, left in enumerate(splits):
                 f"({len(overlap)})"
             )
 
-print("XART-H verification passed.")
+print("PatScout verification passed.")
 print("Revision:", REVISION)
 print("Commit:", commit)

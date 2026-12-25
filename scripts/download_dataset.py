@@ -1,6 +1,6 @@
 from datasets import load_dataset
 
-REPO = "yongminyoo91/xart-h"
+REPO = "yongminyoo91/patscout"
 REVISION = "v1.0.1"
 
 dataset = load_dataset(

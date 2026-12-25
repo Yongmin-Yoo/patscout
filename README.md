@@ -1,8 +1,9 @@
 <div align="center">
 
 # PatScout: A Benchmark for Patent Prior-Art Candidate Assessment
-[![Dataset](https://img.shields.io/badge/Dataset-PatScout-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/yongminyoo91/xart-h)
-[![Release](https://img.shields.io/badge/Release-v1.0.1-2EA44F?style=for-the-badge)](https://huggingface.co/datasets/yongminyoo91/xart-h/tree/v1.0.1)
+[![Dataset](https://img.shields.io/badge/Dataset-PatScout-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/yongminyoo91/patscout)
+[![Release](https://img.shields.io/badge/Release-v1.0.1-2EA44F?style=for-the-badge)](https://huggingface.co/datasets/yongminyoo91/patscout/tree/v1.0.1)
+[![Open In Colab](https://img.shields.io/badge/Tutorial-Open%20in%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Yongmin-Yoo/patscout/blob/main/tutorials/patscout_quickstart.ipynb)
 [![Results](https://img.shields.io/badge/Results-Reproducible-6F42C1?style=for-the-badge)](docs/RESULTS.md)
 [![License](https://img.shields.io/badge/License-CC%20BY%204.0-555555?style=for-the-badge)](LICENSE)
 
@@ -18,9 +19,11 @@ dependency-control auditing.
 
 <br>
 
-[**Dataset**](https://huggingface.co/datasets/yongminyoo91/xart-h)
+[**Dataset**](https://huggingface.co/datasets/yongminyoo91/patscout)
 &nbsp;&nbsp;•&nbsp;&nbsp;
-[**Frozen Release**](https://huggingface.co/datasets/yongminyoo91/xart-h/tree/v1.0.1)
+[**Frozen Release**](https://huggingface.co/datasets/yongminyoo91/patscout/tree/v1.0.1)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**Quickstart Tutorial**](tutorials/patscout_quickstart.ipynb)
 &nbsp;&nbsp;•&nbsp;&nbsp;
 [**Results**](docs/RESULTS.md)
 &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -81,12 +84,26 @@ pip install datasets
 from datasets import load_dataset
 
 dataset = load_dataset(
-    "yongminyoo91/xart-h",
+    "yongminyoo91/patscout",
     revision="v1.0.1",
 )
 
 print(dataset)
 print(dataset["train"][0])
+~~~
+
+### Hands-on Quickstart Tutorial
+
+New users can run an end-to-end CPU walkthrough (loading PatScout `v1.0.1`,
+inspecting X/A/Hard U examples, auditing cross-partition leakage, evaluating
+all four tasks, reproducing released DeBERTa predictions, and computing
+query-level bootstrap confidence intervals):
+
+- **Interactive notebook (Colab / Jupyter)**: [`tutorials/patscout_quickstart.ipynb`](tutorials/patscout_quickstart.ipynb) ([Open in Colab](https://colab.research.google.com/github/Yongmin-Yoo/patscout/blob/main/tutorials/patscout_quickstart.ipynb))
+- **Standalone Python script**:
+
+~~~bash
+python tutorials/quickstart.py
 ~~~
 
 ### Labels
@@ -304,13 +321,11 @@ comparisons.
 
 ## Reproducing the benchmark
 
-Clone the repository and check out the public experiment branch:
+Clone the repository:
 
 ~~~bash
-git clone --branch Yongmin-Yoo --single-branch \
-  https://github.com/Yongmin-Yoo/xart-h.git
-
-cd xart-h
+git clone https://github.com/Yongmin-Yoo/patscout.git
+cd patscout
 ~~~
 
 Install the core dependencies:
@@ -355,6 +370,7 @@ python experiments/run_dependency_reconstruction_audit.py
 ├── experiments/    Training and evaluation entry points
 ├── results/        Versioned machine-readable outputs
 ├── scripts/        Dataset construction and integrity utilities
+├── tutorials/      Runnable quickstart notebook and walkthrough script
 ├── LICENSE         Creative Commons Attribution 4.0
 ├── README.md       Project overview
 └── requirements.txt
@@ -406,8 +422,8 @@ This repository hosts the dataset release, evaluation code, and experimental
 artifacts for:
 
 > **PatScout: A Benchmark for Patent Prior-Art Candidate Assessment**
-
-Final citation metadata will be added after publication.
+> Yongmin Yoo, Lekang Jiang, Iliass Ayaou, Valentin Knappich, Zhangkai Wu, and Longbing Cao.
+> *ECIR 2027 (Resource Papers Track, Oral).*
 
 ---
 
@@ -425,7 +441,9 @@ results based on this benchmark.
 
 **PatScout · Controlled evaluation for patent prior-art search**
 
-[Hugging Face](https://huggingface.co/datasets/yongminyoo91/xart-h)
+[Hugging Face](https://huggingface.co/datasets/yongminyoo91/patscout)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[Tutorial](tutorials/patscout_quickstart.ipynb)
 &nbsp;•&nbsp;
 [Results](docs/RESULTS.md)
 &nbsp;•&nbsp;
